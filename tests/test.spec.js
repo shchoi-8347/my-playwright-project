@@ -18,12 +18,12 @@ async function authenticate(page) {
     await page.click('#menu-item-2330');
     
     // 아이디와 비밀번호 입력: 하드 코딩
-    // await page.locator("[name='xoo-el-username']").fill("csh@duksung.ac.kr");
-    // await page.locator("[name='xoo-el-password']").fill("SeTestPassword");
+    await page.locator("[name='xoo-el-username']").fill("csh@duksung.ac.kr");
+    await page.locator("[name='xoo-el-password']").fill("SeTestPassword");
     
     // 아이디와 비밀번호 입력: 환경 변수 사용
-    await page.locator("[name='xoo-el-username']").fill(process.env.BITHEAP_USERNAME);
-    await page.locator("[name='xoo-el-password']").fill(process.env.PASS);
+    //await page.locator("[name='xoo-el-username']").fill(process.env.BITHEAP_USERNAME);
+    //await page.locator("[name='xoo-el-password']").fill(process.env.PASS);
 
     // 'sign in' 버튼 클릭
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
